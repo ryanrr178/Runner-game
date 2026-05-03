@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Metro Dash - Endless Runner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="Metro Dash game canvas"></canvas>
+
+    <section id="menuScreen" class="screen active">
+      <div class="panel hero-panel">
+        <h1>Metro Dash</h1>
+        <p class="subtitle">Run, dodge trains, collect coins, and unlock skins.</p>
+        <div class="stats-row">
+          <span>Coins: <b id="menuCoins">0</b></span>
+          <span>High Score: <b id="menuHighScore">0</b></span>
+        </div>
+        <button id="playBtn" class="primary">Play</button>
+        <button id="shopBtn">Shop</button>
+        <button id="missionsBtn">Missions</button>
+        <button id="dailyBtn">Daily Reward</button>
+        <button id="soundBtn">Sound: On</button>
+        <p class="help">Controls: ← → to change lanes, ↑ jump, ↓ roll. On mobile, swipe.</p>
+      </div>
+    </section>
+
+    <section id="gameHud" class="hud hidden">
+      <div>Score: <b id="scoreText">0</b></div>
+      <div>Coins: <b id="coinText">0</b></div>
+      <div>Speed: <b id="speedText">0</b></div>
+      <div id="powerHud"></div>
+      <button id="pauseBtn" class="small">Ⅱ</button>
+    </section>
+
+    <section id="pauseScreen" class="screen">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="resumeBtn" class="primary">Resume</button>
+        <button id="quitBtn">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen">
+      <div class="panel">
+        <h2>Game Over</h2>
+        <p>Score: <b id="finalScore">0</b></p>
+        <p>Coins collected: <b id="finalCoins">0</b></p>
+        <p>High Score: <b id="finalHighScore">0</b></p>
+        <button id="restartBtn" class="primary">Restart</button>
+        <button id="menuBtn">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="shopScreen" class="screen">
+      <div class="panel wide">
+        <h2>Shop & Skins</h2>
+        <p>Your coins: <b id="shopCoins">0</b></p>
+        <div id="skinGrid" class="grid"></div>
+        <button class="backBtn">Back</button>
+      </div>
+    </section>
+
+    <section id="missionsScreen" class="screen">
+      <div class="panel wide">
+        <h2>Missions & Achievements</h2>
+        <div id="missionsList" class="list"></div>
+        <button class="backBtn">Back</button>
+      </div>
+    </section>
+
+    <section id="dailyScreen" class="screen">
+      <div class="panel">
+        <h2>Daily Reward</h2>
+        <p id="dailyMessage">Claim your daily coins.</p>
+        <button id="claimDailyBtn" class="primary">Claim +100 Coins</button>
+        <button class="backBtn">Back</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
